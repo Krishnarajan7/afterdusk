@@ -1,0 +1,6 @@
+$size: 12px;
+@mixin card($pad) { padding: $pad; }
+.box {
+  @include card($size * 2);
+  &:hover { color: rgba(#fff, 0.8); }
+}

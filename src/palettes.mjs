@@ -1,4 +1,4 @@
-import { atContrast, contrast, oklch } from './color.mjs';
+import { atContrast, oklch } from './color.mjs';
 
 // Each role is [contrast against the editor background, chroma, hue].
 // Surfaces are [lightness, chroma, hue].
@@ -41,16 +41,16 @@ function resolve({ background: [L, C, H], sidebar, activity, boldDeclarations = 
   const side = sidebar ? oklch(...sidebar) : oklch(L - 0.025, C, H);
   const bar = activity ? oklch(...activity) : side;
   // Small grey text appears on every surface, so measure it on the lightest one.
-  const lightest = [background, side, bar].sort((a, b) => contrast(b, '#000000') - contrast(a, '#000000'))[0];
+  const raised = oklch(L + 0.04, C + 0.004, H);
   const palette = {
     background,
     sidebar: side,
     activity: bar,
-    raised: oklch(L + 0.04, C + 0.004, H),
+    raised,
     line: oklch(L + 0.035, C, H),
     border: oklch(L + 0.115, C + 0.006, H),
     selection: oklch(L + 0.13, C + 0.025, H),
-    muted: atContrast(5, 0.02, H, lightest),
+    muted: atContrast(5, 0.02, H, raised),
     error: atContrast(6.5, 0.17, 25, background),
     warning: atContrast(8.5, 0.14, 95, background),
     success: atContrast(7.8, 0.15, 150, background),
