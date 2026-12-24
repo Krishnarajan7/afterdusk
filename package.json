@@ -22,7 +22,9 @@
   "scripts": {
     "build": "node src/build.mjs",
     "compare": "node src/compare.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "package": "npx -y @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license --out afterdusk.vsix",
+    "update": "npm run build && npm test && npm run package && code --install-extension afterdusk.vsix --force"
   },
   "devDependencies": {
     "shiki": "4.8.2"
