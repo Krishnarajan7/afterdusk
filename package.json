@@ -2,7 +2,7 @@
   "name": "afterdusk",
   "displayName": "Afterdusk",
   "description": "A dark theme that is easy to read, colourful and free of glare.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "publisher": "afterdusk-dev",
   "type": "module",
