@@ -438,13 +438,13 @@ export function createTheme(name, p) {
       token(['entity.name.type', 'entity.name.class', 'entity.other.inherited-class', 'support.type', 'support.class', 'entity.name.namespace', 'entity.name.scope-resolution', 'storage.type.java', 'storage.type.generic.java', 'storage.type.object.array.java', 'storage.modifier.import.java', 'storage.modifier.package.java', 'storage.type.groovy', 'entity.name.tag.css', 'entity.other.attribute-name.class.css', 'entity.other.attribute-name.id.css', 'entity.other.attribute-name.pseudo-class.css'], p.type),
       token(['storage.type.primitive.java', 'support.type.primitive', 'support.type.builtin'], p.type),
       ...(bold ? [
-        token(['meta.definition.function entity.name.function', 'meta.definition.method entity.name.function', 'meta.function.python entity.name.function.python', 'meta.function.php entity.name.function.php', 'meta.method.identifier.java entity.name.function.java', 'entity.name.function.definition', 'meta.function.definition.rust entity.name.function', 'meta.function.method entity.name.function.ruby', 'entity.name.function.go'], p.function, bold),
+        token(['meta.definition.function entity.name.function', 'meta.definition.variable entity.name.function', 'meta.definition.method entity.name.function', 'meta.function.python entity.name.function.python', 'meta.function.php entity.name.function.php', 'meta.method.identifier.java entity.name.function.java', 'entity.name.function.definition', 'meta.function.definition.rust entity.name.function', 'meta.function.method entity.name.function.ruby', 'entity.name.function.go'], p.function, bold),
         // The parent scope matters: VS Code reuses a bare class rule for every use of a class.
         token(['meta.class entity.name.type.class', 'meta.head.class entity.name.type.class', 'entity.name.type.class.cs', 'entity.name.type.struct.rust', 'entity.name.type.enum.rust', 'entity.name.type.trait.rust'], p.type, bold),
         token(['entity.name.type.interface', 'entity.name.type.alias', 'entity.name.type.enum'], p.type, bold),
       ] : []),
       token(['variable', 'variable.other.constant'], p.text),
-      token(['meta.object-literal.key', 'variable.other.property', 'variable.other.object.property', 'support.type.property-name', 'support.type.vendored.property-name', 'entity.other.attribute-name', 'variable.css', 'variable.argument.css'], p.property),
+      token(['meta.object-literal.key', 'variable.other.property', 'variable.other.object.property', 'variable.other.constant.property', 'variable.other.constant.object.property', 'meta.attribute.python', 'support.type.property-name', 'support.type.vendored.property-name', 'entity.other.attribute-name', 'variable.css', 'variable.argument.css'], p.property),
       token(['variable.language.this', 'variable.language.self', 'variable.parameter.function.language.special.self', 'variable.language.special.self'], p.keyword),
       token(['entity.name.tag', 'punctuation.definition.block.sequence.item'], p.tag),
       token(['support.class.component'], p.type),
@@ -461,8 +461,10 @@ export function createTheme(name, p) {
       token(['meta.diff.header', 'meta.diff.range'], p.type),
     ],
     semanticTokenColors: {
-      function: use(p.function),
-      method: use(p.function),
+      // TypeScript also reports properties that hold a function, such as `icon: OrdersIcon`,
+      // as definitions. So the grammar rules above decide what is bold, as for classes.
+      function: p.function,
+      method: p.function,
       decorator: p.function,
       // TypeScript also reports `{ module: AppModule }` as a class definition, so the
       // grammar rule above decides what is bold here.
@@ -480,14 +482,16 @@ export function createTheme(name, p) {
       selfParameter: p.keyword,
       clsParameter: p.keyword,
       // Names you define stand out; names that come with the language step back.
-      'function.declaration': declaration(p.function),
-      'method.declaration': declaration(p.function),
+      // These two grammars do not mark definitions, so their language servers do.
+      'function.declaration:dart': declaration(p.function),
+      'method.declaration:dart': declaration(p.function),
+      'method.declaration:csharp': declaration(p.function),
       'interface.declaration': declaration(p.type),
       'type.declaration': declaration(p.type),
       'enum.declaration': declaration(p.type),
-      'function.defaultLibrary': p.property,
-      'method.defaultLibrary': p.property,
-      'variable.defaultLibrary': p.property,
+      'function.defaultLibrary': p.builtin,
+      'method.defaultLibrary': p.builtin,
+      'variable.defaultLibrary': p.type,
     },
   };
 }
