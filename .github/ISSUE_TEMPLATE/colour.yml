@@ -23,5 +23,5 @@ body:
   - type: input
     id: version
     attributes:
-      label: Afterdusk version
+      label: AfterDusk version
       placeholder: 0.1.6

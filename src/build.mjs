@@ -19,8 +19,7 @@ const SAMPLES = [
 /** Every generated file, as path -> content. The tests compare this with the files on disk. */
 export async function generate() {
   const files = {};
-  const own = Object.entries(palettes).map(([id, p]) =>
-    createTheme(id[0].toUpperCase() + id.slice(1), p));
+  const own = Object.values(palettes).map((p) => createTheme('AfterDusk', p));
   Object.keys(palettes).forEach((id, i) => {
     files[`themes/${id}.json`] = JSON.stringify(own[i], null, 2) + '\n';
   });

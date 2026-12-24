@@ -1,16 +1,16 @@
 <p align="center">
-  <img src="assets/logo.png" width="128" alt="Afterdusk logo: an amber sun setting over lines of code">
+  <img src="assets/logo.png" width="128" alt="AfterDusk logo: an amber sun setting over lines of code">
 </p>
 
-<h1 align="center">Afterdusk</h1>
+<h1 align="center">AfterDusk</h1>
 
 <p align="center">A dark VS Code theme with lively code, calm sides and no glare.</p>
 
-![A React file in Afterdusk](assets/react.png)
+![A React file in AfterDusk](assets/react.png)
 
 ## Why another dark theme?
 
-Many dark themes are either too dull to scan or too bright to look at all day. Afterdusk tries to fix both.
+Many dark themes are either too dull to scan or too bright to look at all day. AfterDusk tries to fix both.
 
 - **Each colour has a job.** `env` and `.SECRET_KEY` never look like the same word.
 - **Definitions stand out.** In most languages, the place where a function or class is defined is bold. Its uses are not.
@@ -38,17 +38,17 @@ Many dark themes are either too dull to scan or too bright to look at all day. A
 
 **Python**
 
-![A Python file in Afterdusk](assets/python.png)
+![A Python file in AfterDusk](assets/python.png)
 
 **Dart**
 
-![A Dart file in Afterdusk](assets/dart.png)
+![A Dart file in AfterDusk](assets/dart.png)
 
 </details>
 
 ## Install
 
-Afterdusk is not on the VS Code Marketplace yet. For now, install it from this repository. You need [Node.js](https://nodejs.org) 22 or newer and the [`code` command](https://code.visualstudio.com/docs/configure/command-line).
+AfterDusk is not on the VS Code Marketplace yet. For now, install it from this repository. You need [Node.js](https://nodejs.org) 22 or newer and the [`code` command](https://code.visualstudio.com/docs/configure/command-line).
 
 ```sh
 git clone https://github.com/Krishnarajan7/afterdusk.git
@@ -57,7 +57,7 @@ npm install
 npm run update
 ```
 
-Then open the Command Palette, run **Preferences: Color Theme** and choose **Afterdusk**.
+Then open the Command Palette, run **Preferences: Color Theme** and choose **AfterDusk**.
 
 To get a newer version later, run `git pull` and `npm run update`, then **Developer: Reload Window**.
 
