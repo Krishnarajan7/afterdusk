@@ -3,7 +3,9 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { generate } from '../src/build.mjs';
 import { contrast } from '../src/color.mjs';
+import { compare } from '../src/compare.mjs';
 import { palettes } from '../src/palettes.mjs';
+import { distance, lcdRatio, oklabOnLcd } from '../src/screen.mjs';
 
 const between = (value, min, max, label) =>
   assert.ok(value >= min && value <= max, `${label} is ${value.toFixed(2)}, expected ${min} to ${max}`);
@@ -19,6 +21,8 @@ for (const [id, p] of Object.entries(palettes)) {
     }
     between(contrast(p.text, p.selection), 4.5, 12, 'text on selection');
     between(contrast(p.muted, p.sidebar), 4.5, 7, 'muted on sidebar');
+    between(contrast(p.muted, p.activity), 4.5, 7, 'muted on activity bar');
+    between(contrast(p.text, p.activity), 7, 13, 'text on activity bar');
     between(contrast(p.background, p.accent), 4.5, 12, 'button text');
   });
 
@@ -26,7 +30,7 @@ for (const [id, p] of Object.entries(palettes)) {
     const theme = JSON.parse(await readFile(new URL(`../themes/${id}.json`, import.meta.url), 'utf8'));
     const colours = [
       ...Object.entries(theme.colors),
-      ...Object.entries(theme.semanticTokenColors),
+      ...Object.entries(theme.semanticTokenColors).map(([k, v]) => [k, v.foreground ?? v]),
       ...theme.tokenColors.map((t) => [String(t.scope), t.settings.foreground]),
     ];
     for (const [key, value] of colours) assert.match(String(value), /^#[0-9a-f]{6}([0-9a-f]{2})?$/, key);
@@ -41,5 +45,28 @@ test('contrast matches known values', () => {
 test('generated files are up to date', async () => {
   for (const [path, content] of Object.entries(await generate())) {
     assert.equal(await readFile(new URL(`../${path}`, import.meta.url), 'utf8'), content, `${path}: run npm run build`);
+  }
+});
+
+// Candidate 1 is the old baseline, so only the new directions must pass these.
+const fresh = Object.entries(palettes).filter(([id]) => id !== 'candidate-1');
+
+for (const [id, p] of fresh) {
+  test(`${id}: survives a cheap LCD`, () => {
+    between(lcdRatio(p.background, p.sidebar), 1.15, 2, 'editor and sidebar');
+    between(lcdRatio(p.sidebar, p.activity), 1.15, 2, 'sidebar and activity bar');
+    between(lcdRatio(p.border, p.sidebar), 1.3, 3, 'border');
+    const roles = ['keyword', 'function', 'type', 'string', 'text', 'comment'];
+    const apart = (a, b, min) => between(distance(oklabOnLcd(p[a]), oklabOnLcd(p[b])), min, 1, `${a} and ${b}`);
+    roles.forEach((a, i) => roles.slice(i + 1).forEach((b) => apart(a, b, 0.06)));
+    for (const role of [...roles, 'number']) apart(role, 'error', 0.06);
+  });
+}
+
+test('new directions are further from known themes than most themes are from each other', async () => {
+  const { typical, result } = await compare();
+  const topQuarter = typical[Math.floor(0.75 * (typical.length - 1))];
+  for (const [id] of fresh) {
+    assert.ok(result[id][0].gap > topQuarter * 1.2, `${id} is too close to ${result[id][0].id}`);
   }
 });
