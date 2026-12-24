@@ -1,8 +1,8 @@
 {
   "name": "afterdusk",
   "displayName": "AfterDusk",
-  "description": "A dark theme that is easy to read, colourful and free of glare.",
-  "version": "0.1.6",
+  "description": "A dark theme for long days of coding.",
+  "version": "0.1.7",
   "private": true,
   "publisher": "afterdusk-dev",
   "license": "MIT",
