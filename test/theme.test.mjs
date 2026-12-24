@@ -16,7 +16,8 @@ for (const [id, p] of Object.entries(palettes)) {
     between(on('text'), 10, 12, 'text');
     between(on('comment'), 4.5, 5.5, 'comment');
     between(on('string'), 7, 9.1, 'string');
-    for (const name of ['keyword', 'function', 'type', 'number', 'property', 'tag', 'error', 'warning', 'success', 'info']) {
+    between(on('function'), 9, 10.8, 'function');
+    for (const name of ['keyword', 'builtin', 'type', 'number', 'property', 'tag', 'error', 'warning', 'success', 'info']) {
       between(on(name), 6, 10, name);
     }
     between(contrast(p.text, p.selection), 4.5, 12, 'text on selection');
@@ -62,9 +63,14 @@ for (const [id, p] of Object.entries(palettes)) {
       between(lcdRatio(p.border, p[surface]), 1.5, 3, `border on ${surface}`);
     }
     between(lcdRatio(p.lit, p.sidebar), 1.2, 2, 'selected row');
-    const roles = ['keyword', 'function', 'type', 'string', 'text', 'comment'];
+    const roles = ['keyword', 'function', 'type', 'string', 'text', 'comment', 'property'];
     const apart = (a, b, min) => between(distance(oklabOnLcd(p[a]), oklabOnLcd(p[b])), min, 1, `${a} and ${b}`);
     roles.forEach((a, i) => roles.slice(i + 1).forEach((b) => apart(a, b, 0.06)));
+    // These often sit side by side, as in `env.SECRET_KEY` and `rest.find()`.
+    apart('text', 'property', 0.075);
+    apart('text', 'builtin', 0.05);
+    apart('property', 'builtin', 0.075);
+    apart('function', 'builtin', 0.04);
     for (const role of [...roles, 'number']) apart(role, 'error', 0.06);
   });
 }
