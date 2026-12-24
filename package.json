@@ -2,9 +2,14 @@
   "name": "afterdusk",
   "displayName": "Afterdusk",
   "description": "A dark theme that is easy to read, colourful and free of glare.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "publisher": "afterdusk-dev",
+  "license": "MIT",
+  "icon": "assets/logo.png",
+  "homepage": "https://github.com/Krishnarajan7/afterdusk#readme",
+  "repository": { "type": "git", "url": "https://github.com/Krishnarajan7/afterdusk.git" },
+  "bugs": { "url": "https://github.com/Krishnarajan7/afterdusk/issues" },
   "type": "module",
   "engines": {
     "vscode": "^1.90.0"
@@ -23,7 +28,7 @@
     "build": "node src/build.mjs",
     "compare": "node src/compare.mjs",
     "test": "node --test",
-    "package": "npx -y @vscode/vsce package --no-dependencies --allow-missing-repository --skip-license --out afterdusk.vsix",
+    "package": "npx -y @vscode/vsce package --no-dependencies --out afterdusk.vsix",
     "update": "npm run build && npm test && npm run package && code --install-extension afterdusk.vsix --force"
   },
   "devDependencies": {

@@ -1,0 +1,27 @@
+name: A colour looks wrong
+description: Something is hard to read, or two things look the same
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language or part of VS Code
+      placeholder: Ruby, or the search panel
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What looks wrong?
+      description: Add a screenshot if you can. Please remove anything private first.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: A few lines of code that show it
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Afterdusk version
+      placeholder: 0.1.6

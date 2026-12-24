@@ -1,0 +1,9 @@
+name: Suggest an idea
+description: A language, a setting or anything else you would like
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and why?
+    validations:
+      required: true
