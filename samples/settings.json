@@ -1,0 +1,8 @@
+{
+  "name": "shop",
+  "port": 8080,
+  "debug": false,
+  "owner": null,
+  "tags": ["fast", "small"],
+  "limits": { "retries": 3, "timeout": 2.5 }
+}

@@ -5,7 +5,7 @@
       "name": "Preview Afterdusk",
       "type": "extensionHost",
       "request": "launch",
-      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/blind-test/samples"]
+      "args": ["--extensionDevelopmentPath=${workspaceFolder}", "${workspaceFolder}/samples"]
     }
   ]
 }

@@ -53,7 +53,7 @@
 <main>
   <section id="intro" class="narrow">
     <h1>Which theme do your eyes prefer?</h1>
-    <p>You will see the same code in two themes, 15 times. Pick the side you would rather work in all day. Then you will see each theme once more and say whether it feels new. Names stay hidden until the end.</p>
+    <p>You will see the same code in two themes, 6 times. Pick the side you would rather work in all day. Then you will see each theme once more and say whether it feels new. Names stay hidden until the end.</p>
     <p>Set your screen brightness as you normally code. Read a few lines before you choose, then trust your first feeling.</p>
     <div class="actions"><button class="main" id="start">Start on this screen</button><button id="startLcd">Start as a cheap LCD</button></div>
   </section>
@@ -98,7 +98,7 @@ const show = (id) => { for (const s of ['intro', 'test', 'result']) $(s).hidden 
 
 function begin(asLcd) {
   lcd = asLcd;
-  key = 'afterdusk-blind-test-v2' + (lcd ? '-lcd' : '');
+  key = 'afterdusk-blind-test-v3' + (lcd ? '-lcd' : '');
   $('pair').classList.toggle('lcd', lcd);
   const pairs = [];
   DATA.themes.forEach((_, a) => DATA.themes.forEach((_, b) => { if (a < b) pairs.push([a, b]); }));
@@ -172,7 +172,7 @@ function finish(runs) {
     : `These are your ${runs.length} runs added together.`;
   $('rows').innerHTML = table.map((t) => `<tr><td>${t.name}</td><td>${t.won}</td><td>${t.tied}</td><td>${t.lost}</td><td>${t.fresh} of ${t.asked}</td></tr>`).join('');
   $('copy').onclick = async () => {
-    const text = `Blind test 2${lcd ? ' (cheap LCD)' : ''}, ${runs.length} run(s)\n` + table.map((t) => `${t.name}: ${t.won} won, ${t.tied} tied, ${t.lost} lost, felt new ${t.fresh} of ${t.asked}`).join('\n');
+    const text = `Blind test 3${lcd ? ' (cheap LCD)' : ''}, ${runs.length} run(s)\n` + table.map((t) => `${t.name}: ${t.won} won, ${t.tied} tied, ${t.lost} lost, felt new ${t.fresh} of ${t.asked}`).join('\n');
     try { await navigator.clipboard.writeText(text); $('copy').textContent = 'Copied'; }
     catch { $('copy').textContent = 'Copy failed: select the table'; }
   };
