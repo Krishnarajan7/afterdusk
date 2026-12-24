@@ -1,6 +1,6 @@
 {
   "$schema": "vscode://schemas/color-theme",
-  "name": "Afterdusk",
+  "name": "AfterDusk",
   "type": "dark",
   "semanticHighlighting": true,
   "colors": {

@@ -75,7 +75,7 @@ for (const [id, p] of Object.entries(palettes)) {
   });
 }
 
-test('Afterdusk is further from known themes than most themes are from each other', async () => {
+test('AfterDusk is further from known themes than most themes are from each other', async () => {
   const { typical, result } = await compare();
   const topQuarter = typical[Math.floor(0.75 * (typical.length - 1))];
   for (const [id] of Object.entries(palettes)) {

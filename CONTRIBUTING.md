@@ -1,4 +1,4 @@
-# Contributing to Afterdusk
+# Contributing to AfterDusk
 
 Thank you for helping. Small fixes are as welcome as big ones.
 

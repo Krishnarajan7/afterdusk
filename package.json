@@ -1,8 +1,8 @@
 {
   "name": "afterdusk",
-  "displayName": "Afterdusk",
-  "description": "A dark theme that is easy to read, colourful and free of glare.",
-  "version": "0.1.6",
+  "displayName": "AfterDusk",
+  "description": "A dark theme for long days of coding.",
+  "version": "0.1.7",
   "private": true,
   "publisher": "afterdusk-dev",
   "license": "MIT",
@@ -21,7 +21,7 @@
   ],
   "contributes": {
     "themes": [
-      { "label": "Afterdusk", "uiTheme": "vs-dark", "path": "./themes/afterdusk.json" }
+      { "id": "Afterdusk", "label": "AfterDusk", "uiTheme": "vs-dark", "path": "./themes/afterdusk.json" }
     ]
   },
   "scripts": {
