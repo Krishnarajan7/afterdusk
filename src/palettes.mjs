@@ -20,6 +20,11 @@ const roles = {
     property: [9.6, 0.03, 75],
     tag: [6.4, 0.1, 240],
     accent: [8.5, 0.13, 65],
+    // Large or long amber shapes use these calmer versions of the accent.
+    focus: [4, 0.075, 65],
+    button: [2.2, 0.05, 65],
+    buttonHover: [2.4, 0.06, 65],
+    importPath: [6, 0.06, 5],
     boldDeclarations: true,
   },
 };

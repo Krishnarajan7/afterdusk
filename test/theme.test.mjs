@@ -25,7 +25,11 @@ for (const [id, p] of Object.entries(palettes)) {
     between(contrast(p.text, p.activity), 7, 14, 'text on activity bar');
     between(contrast(p.text, p.lit), 7, 13, 'text on selected row');
     between(contrast(p.error, p.lit), 4.5, 10, 'error on selected row');
-    between(contrast(p.background, p.accent), 4.5, 12, 'button text');
+    between(contrast(p.background, p.accent), 4.5, 12, 'badge text');
+    between(contrast(p.text, p.button), 4.5, 7, 'button text');
+    between(contrast(p.text, p.buttonHover), 4.5, 7, 'button text on hover');
+    between(contrast(p.focus, p.sidebar), 3, 5, 'focus border');
+    between(on('importPath'), 4.5, 7, 'import path');
   });
 
   test(`${id}: every theme colour is a valid hex value`, async () => {
