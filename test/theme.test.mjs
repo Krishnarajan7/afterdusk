@@ -30,7 +30,7 @@ for (const [id, p] of Object.entries(palettes)) {
     between(contrast(p.text, p.button), 4.5, 7, 'button text');
     between(contrast(p.text, p.buttonHover), 4.5, 7, 'button text on hover');
     between(contrast(p.focus, p.sidebar), 3, 5, 'focus border');
-    between(on('importPath'), 4.5, 7, 'import path');
+    between(on('importPath'), 6, on('string') - 0.5, 'import path');
   });
 
   test(`${id}: every theme colour is a valid hex value`, async () => {

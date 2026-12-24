@@ -46,7 +46,7 @@
     "editorBracketMatch.border": "#f0a556",
     "editorBracketHighlight.foreground1": "#9098a4",
     "editorBracketHighlight.foreground2": "#cdbeac",
-    "editorBracketHighlight.foreground3": "#5da4d3",
+    "editorBracketHighlight.foreground3": "#5cace0",
     "editorBracketHighlight.unexpectedBracket.foreground": "#fd736c",
     "editorError.foreground": "#fd736c",
     "editorWarning.foreground": "#d1b338",
@@ -237,13 +237,13 @@
     "editorStickyScrollHover.background": "#1d2229",
     "editorBracketHighlight.foreground4": "#9098a4",
     "editorBracketHighlight.foreground5": "#cdbeac",
-    "editorBracketHighlight.foreground6": "#5da4d3",
+    "editorBracketHighlight.foreground6": "#5cace0",
     "editorBracketPairGuide.activeBackground1": "#9098a4",
     "editorBracketPairGuide.activeBackground2": "#cdbeac",
-    "editorBracketPairGuide.activeBackground3": "#5da4d3",
+    "editorBracketPairGuide.activeBackground3": "#5cace0",
     "editorBracketPairGuide.activeBackground4": "#9098a4",
     "editorBracketPairGuide.activeBackground5": "#cdbeac",
-    "editorBracketPairGuide.activeBackground6": "#5da4d3",
+    "editorBracketPairGuide.activeBackground6": "#5cace0",
     "editorOverviewRuler.border": "#2e3641",
     "editorOverviewRuler.addedForeground": "#57c27499",
     "editorOverviewRuler.modifiedForeground": "#71b0e499",
@@ -367,7 +367,7 @@
     "symbolIcon.fieldForeground": "#cdbeac",
     "symbolIcon.propertyForeground": "#cdbeac",
     "symbolIcon.variableForeground": "#d1cdc5",
-    "symbolIcon.keywordForeground": "#5da4d3",
+    "symbolIcon.keywordForeground": "#5cace0",
     "symbolIcon.stringForeground": "#f294b4",
     "symbolIcon.numberForeground": "#f47ac3",
     "settings.headerForeground": "#d1cdc5",
@@ -438,7 +438,7 @@
         "punctuation.section.embedded"
       ],
       "settings": {
-        "foreground": "#5da4d3"
+        "foreground": "#5cace0"
       }
     },
     {
@@ -464,7 +464,7 @@
         "meta.at-rule.import string"
       ],
       "settings": {
-        "foreground": "#bb8b94"
+        "foreground": "#d890a3"
       }
     },
     {
@@ -605,7 +605,7 @@
         "variable.language.special.self"
       ],
       "settings": {
-        "foreground": "#5da4d3"
+        "foreground": "#5cace0"
       }
     },
     {
@@ -614,7 +614,7 @@
         "punctuation.definition.block.sequence.item"
       ],
       "settings": {
-        "foreground": "#5da4d3"
+        "foreground": "#5cace0"
       }
     },
     {
@@ -634,7 +634,7 @@
         "keyword.other.definition.ini"
       ],
       "settings": {
-        "foreground": "#5da4d3"
+        "foreground": "#5cace0"
       }
     },
     {
@@ -759,8 +759,8 @@
     "property": "#cdbeac",
     "variable": "#d1cdc5",
     "parameter": "#d1cdc5",
-    "selfParameter": "#5da4d3",
-    "clsParameter": "#5da4d3",
+    "selfParameter": "#5cace0",
+    "clsParameter": "#5cace0",
     "function.declaration": {
       "foreground": "#eebb38",
       "bold": true
