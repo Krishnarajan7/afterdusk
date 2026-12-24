@@ -2,22 +2,21 @@
   "name": "afterdusk",
   "displayName": "Afterdusk",
   "description": "A dark theme that is easy to read, colourful and free of glare.",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "publisher": "afterdusk-dev",
   "type": "module",
   "engines": {
     "vscode": "^1.90.0"
   },
+  "keywords": ["dark theme", "dark", "dusk", "low glare", "semantic highlighting"],
+  "galleryBanner": { "color": "#151a21", "theme": "dark" },
   "categories": [
     "Themes"
   ],
   "contributes": {
     "themes": [
-      { "label": "Afterdusk Candidate 1", "uiTheme": "vs-dark", "path": "./themes/candidate-1.json" },
-      { "label": "Afterdusk Candidate 4", "uiTheme": "vs-dark", "path": "./themes/candidate-4.json" },
-      { "label": "Afterdusk Candidate 5", "uiTheme": "vs-dark", "path": "./themes/candidate-5.json" },
-      { "label": "Afterdusk Candidate 6", "uiTheme": "vs-dark", "path": "./themes/candidate-6.json" }
+      { "label": "Afterdusk", "uiTheme": "vs-dark", "path": "./themes/afterdusk.json" }
     ]
   },
   "scripts": {

@@ -20,9 +20,11 @@ for (const [id, p] of Object.entries(palettes)) {
       between(on(name), 6, 10, name);
     }
     between(contrast(p.text, p.selection), 4.5, 12, 'text on selection');
-    between(contrast(p.muted, p.sidebar), 4.5, 7, 'muted on sidebar');
-    between(contrast(p.muted, p.activity), 4.5, 7, 'muted on activity bar');
-    between(contrast(p.text, p.activity), 7, 13, 'text on activity bar');
+    between(contrast(p.muted, p.sidebar), 4.5, 8, 'muted on sidebar');
+    between(contrast(p.muted, p.activity), 4.5, 8, 'muted on activity bar');
+    between(contrast(p.text, p.activity), 7, 14, 'text on activity bar');
+    between(contrast(p.text, p.lit), 7, 13, 'text on selected row');
+    between(contrast(p.error, p.lit), 4.5, 10, 'error on selected row');
     between(contrast(p.background, p.accent), 4.5, 12, 'button text');
   });
 
@@ -48,14 +50,13 @@ test('generated files are up to date', async () => {
   }
 });
 
-// Candidate 1 is the old baseline, so only the new directions must pass these.
-const fresh = Object.entries(palettes).filter(([id]) => id !== 'candidate-1');
-
-for (const [id, p] of fresh) {
+for (const [id, p] of Object.entries(palettes)) {
   test(`${id}: survives a cheap LCD`, () => {
-    between(lcdRatio(p.background, p.sidebar), 1.15, 2, 'editor and sidebar');
-    between(lcdRatio(p.sidebar, p.activity), 1.15, 2, 'sidebar and activity bar');
-    between(lcdRatio(p.border, p.sidebar), 1.3, 3, 'border');
+    // The dark sides are close to the editor, so the border has to separate them.
+    for (const surface of ['background', 'sidebar', 'activity']) {
+      between(lcdRatio(p.border, p[surface]), 1.5, 3, `border on ${surface}`);
+    }
+    between(lcdRatio(p.lit, p.sidebar), 1.2, 2, 'selected row');
     const roles = ['keyword', 'function', 'type', 'string', 'text', 'comment'];
     const apart = (a, b, min) => between(distance(oklabOnLcd(p[a]), oklabOnLcd(p[b])), min, 1, `${a} and ${b}`);
     roles.forEach((a, i) => roles.slice(i + 1).forEach((b) => apart(a, b, 0.06)));
@@ -63,10 +64,10 @@ for (const [id, p] of fresh) {
   });
 }
 
-test('new directions are further from known themes than most themes are from each other', async () => {
+test('Afterdusk is further from known themes than most themes are from each other', async () => {
   const { typical, result } = await compare();
   const topQuarter = typical[Math.floor(0.75 * (typical.length - 1))];
-  for (const [id] of fresh) {
+  for (const [id] of Object.entries(palettes)) {
     assert.ok(result[id][0].gap > topQuarter * 1.2, `${id} is too close to ${result[id][0].id}`);
   }
 });

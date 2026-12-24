@@ -7,7 +7,7 @@ import { createTheme } from './theme.mjs';
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 
-const RIVALS = ['github-dark-default', 'one-dark-pro'];
+const RIVALS = ['github-dark-default', 'one-dark-pro', 'tokyo-night'];
 const SAMPLES = [
   ['InvoiceList.tsx', 'tsx'],
   ['report.py', 'python'],
@@ -20,7 +20,7 @@ const SAMPLES = [
 export async function generate() {
   const files = {};
   const own = Object.entries(palettes).map(([id, p]) =>
-    createTheme(id.replace('candidate-', 'Afterdusk Candidate '), p));
+    createTheme(id[0].toUpperCase() + id.slice(1), p));
   Object.keys(palettes).forEach((id, i) => {
     files[`themes/${id}.json`] = JSON.stringify(own[i], null, 2) + '\n';
   });
