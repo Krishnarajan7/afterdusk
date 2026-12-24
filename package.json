@@ -14,25 +14,15 @@
   ],
   "contributes": {
     "themes": [
-      {
-        "label": "Afterdusk Candidate 1",
-        "uiTheme": "vs-dark",
-        "path": "./themes/candidate-1.json"
-      },
-      {
-        "label": "Afterdusk Candidate 2",
-        "uiTheme": "vs-dark",
-        "path": "./themes/candidate-2.json"
-      },
-      {
-        "label": "Afterdusk Candidate 3",
-        "uiTheme": "vs-dark",
-        "path": "./themes/candidate-3.json"
-      }
+      { "label": "Afterdusk Candidate 1", "uiTheme": "vs-dark", "path": "./themes/candidate-1.json" },
+      { "label": "Afterdusk Candidate 4", "uiTheme": "vs-dark", "path": "./themes/candidate-4.json" },
+      { "label": "Afterdusk Candidate 5", "uiTheme": "vs-dark", "path": "./themes/candidate-5.json" },
+      { "label": "Afterdusk Candidate 6", "uiTheme": "vs-dark", "path": "./themes/candidate-6.json" }
     ]
   },
   "scripts": {
     "build": "node src/build.mjs",
+    "compare": "node src/compare.mjs",
     "test": "node --test"
   },
   "devDependencies": {

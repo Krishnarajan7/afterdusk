@@ -5,6 +5,9 @@ export function createTheme(name, p) {
     settings: { foreground, ...(fontStyle === undefined ? {} : { fontStyle }) },
   });
 
+  const bold = p.boldDeclarations ? 'bold' : undefined;
+  const declaration = (foreground) => ({ foreground, ...(bold && { bold: true }) });
+
   return {
     $schema: 'vscode://schemas/color-theme',
     name,
@@ -77,7 +80,7 @@ export function createTheme(name, p) {
       'diffEditor.insertedLineBackground': p.success + '17',
       'diffEditor.removedLineBackground': p.error + '17',
 
-      'activityBar.background': p.sidebar,
+      'activityBar.background': p.activity,
       'activityBar.foreground': p.text,
       'activityBar.inactiveForeground': p.muted,
       'activityBar.activeBorder': p.accent,
@@ -102,15 +105,15 @@ export function createTheme(name, p) {
       'tab.inactiveBackground': p.sidebar,
       'tab.inactiveForeground': p.muted,
       'tab.border': p.border,
-      'titleBar.activeBackground': p.sidebar,
+      'titleBar.activeBackground': p.activity,
       'titleBar.activeForeground': p.text,
-      'titleBar.inactiveBackground': p.sidebar,
+      'titleBar.inactiveBackground': p.activity,
       'titleBar.inactiveForeground': p.muted,
       'titleBar.border': p.border,
-      'statusBar.background': p.sidebar,
-      'statusBar.foreground': p.punctuation,
+      'statusBar.background': p.activity,
+      'statusBar.foreground': p.text,
       'statusBar.border': p.border,
-      'statusBar.noFolderBackground': p.sidebar,
+      'statusBar.noFolderBackground': p.activity,
       'statusBar.debuggingBackground': p.accent,
       'statusBar.debuggingForeground': p.background,
       'panel.background': p.sidebar,
@@ -157,6 +160,10 @@ export function createTheme(name, p) {
       token(['constant.numeric', 'constant.language', 'constant.character.escape', 'keyword.other.unit', 'constant.other.color'], p.number),
       token(['entity.name.function', 'support.function', 'meta.function-call.generic', 'entity.name.function.decorator'], p.function),
       token(['entity.name.type', 'entity.name.class', 'entity.other.inherited-class', 'support.type', 'support.class', 'storage.type.php', 'entity.name.namespace'], p.type),
+      ...(bold ? [
+        token(['meta.definition.function entity.name.function', 'meta.definition.method entity.name.function', 'meta.function.python entity.name.function.python', 'meta.function.php entity.name.function.php'], p.function, bold),
+        token(['entity.name.type.class', 'entity.name.type.interface', 'entity.name.type.alias'], p.type, bold),
+      ] : []),
       token(['variable', 'meta.object-literal.key', 'punctuation.section.embedded'], p.text),
       token(['variable.other.property', 'variable.other.object.property', 'support.type.property-name', 'meta.object-literal.key', 'entity.other.attribute-name'], p.property),
       token(['entity.name.tag', 'support.class.component'], p.tag),
@@ -180,6 +187,15 @@ export function createTheme(name, p) {
       property: p.property,
       variable: p.text,
       parameter: p.text,
+      // Names you define stand out; names that come with the language step back.
+      'function.declaration': declaration(p.function),
+      'method.declaration': declaration(p.function),
+      'class.declaration': declaration(p.type),
+      'interface.declaration': declaration(p.type),
+      'type.declaration': declaration(p.type),
+      'function.defaultLibrary': p.property,
+      'method.defaultLibrary': p.property,
+      'variable.defaultLibrary': p.property,
     },
   };
 }

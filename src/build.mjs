@@ -1,12 +1,13 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { bundledThemes, createHighlighter } from 'shiki';
 import { palettes } from './palettes.mjs';
+import { CHEAP_LCD } from './screen.mjs';
 import { createTheme } from './theme.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 
-const RIVALS = ['one-dark-pro', 'github-dark-default', 'tokyo-night'];
+const RIVALS = ['github-dark-default', 'one-dark-pro'];
 const SAMPLES = [
   ['InvoiceList.tsx', 'tsx'],
   ['report.py', 'python'],
@@ -35,6 +36,13 @@ export async function generate() {
     file, lang, code: (await read(`blind-test/samples/${file}`)).trimEnd(),
   })));
 
+  // The LCD model as an SVG colour matrix, so the page shows what the checks measure.
+  const { colour, flare } = CHEAP_LCD;
+  const lcdMatrix = [0, 1, 2].flatMap((row) => [
+    ...[0.2126, 0.7152, 0.0722].map((w, col) => (w * (1 - colour) + (row === col ? colour : 0)) / (1 + flare)),
+    0, flare / (1 + flare),
+  ]).concat([0, 0, 0, 1, 0]).map((v) => Number(v.toFixed(4))).join(' ');
+
   const data = {
     samples: samples.map(({ file }) => file),
     themes: themes.map((theme, i) => {
@@ -57,6 +65,8 @@ export async function generate() {
           tabTop: pick('tab.activeBorderTop') ?? 'transparent',
           border: pick('sideBar.border', 'editorGroup.border', 'panel.border') ?? 'transparent',
           lineNo: pick('editorLineNumber.foreground') ?? fg,
+          activity: pick('activityBar.background') ?? side,
+          activityFg: pick('activityBar.foreground') ?? fg,
           status: pick('statusBar.background') ?? side,
           statusFg: pick('statusBar.foreground') ?? fg,
         },
@@ -69,12 +79,13 @@ export async function generate() {
 
   const json = JSON.stringify(data).replaceAll('<', '\\u003c');
   const template = await read('blind-test/template.html');
-  files['blind-test/index.html'] = template.replace('/*DATA*/null', () => json);
+  files['blind-test/index.html'] = template.replace('LCD_MATRIX', lcdMatrix).replace('/*DATA*/null', () => json);
   return files;
 }
 
 if (process.argv[1] === new URL(import.meta.url).pathname) {
-  await mkdir(new URL('themes/', root), { recursive: true });
+  await rm(new URL('themes/', root), { recursive: true, force: true });
+  await mkdir(new URL('themes/', root));
   for (const [path, content] of Object.entries(await generate())) {
     await writeFile(new URL(path, root), content);
     console.log('wrote', path);
