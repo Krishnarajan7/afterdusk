@@ -1,0 +1,41 @@
+{
+  "name": "afterdusk",
+  "displayName": "Afterdusk",
+  "description": "A dark theme that is easy to read, colourful and free of glare.",
+  "version": "0.0.1",
+  "private": true,
+  "publisher": "afterdusk-dev",
+  "type": "module",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Afterdusk Candidate 1",
+        "uiTheme": "vs-dark",
+        "path": "./themes/candidate-1.json"
+      },
+      {
+        "label": "Afterdusk Candidate 2",
+        "uiTheme": "vs-dark",
+        "path": "./themes/candidate-2.json"
+      },
+      {
+        "label": "Afterdusk Candidate 3",
+        "uiTheme": "vs-dark",
+        "path": "./themes/candidate-3.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "shiki": "4.8.2"
+  }
+}

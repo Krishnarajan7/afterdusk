@@ -1,0 +1,29 @@
+:root {
+  --surface: #20242c;
+  --radius: 12px;
+}
+
+/* Cards lift slightly when they can be clicked. */
+.card {
+  display: grid;
+  gap: 1.25rem;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: transform 160ms ease-out;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-2px);
+}
+
+.card > img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 16px; }
+}
