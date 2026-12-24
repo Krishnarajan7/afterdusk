@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Afterdusk logo: an amber sun setting over lines of code">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1219"/>
+      <stop offset="0.55" stop-color="#262a45"/>
+      <stop offset="1" stop-color="#151a21"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4c12c"/>
+      <stop offset="1" stop-color="#f0a556"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#sky)"/>
+  <path d="M64 134a64 64 0 0 1 128 0z" fill="url(#sun)"/>
+  <g stroke-width="13" stroke-linecap="round" fill="none">
+    <path d="M44 154h54" stroke="#5cace0"/>
+    <path d="M122 154h90" stroke="#f4c12c"/>
+    <path d="M66 180h74" stroke="#fc98bb"/>
+    <path d="M164 180h26" stroke="#71c9c8"/>
+    <path d="M90 206h22" stroke="#c5a6fc"/>
+    <path d="M136 206h30" stroke="#5cace0"/>
+  </g>
+</svg>
