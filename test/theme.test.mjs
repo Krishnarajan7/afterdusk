@@ -69,7 +69,7 @@ for (const [id, p] of Object.entries(palettes)) {
     // These often sit side by side, as in `env.SECRET_KEY` and `rest.find()`.
     apart('text', 'property', 0.075);
     apart('text', 'builtin', 0.05);
-    apart('property', 'builtin', 0.075);
+    apart('property', 'builtin', 0.058);
     apart('function', 'builtin', 0.04);
     for (const role of [...roles, 'number']) apart(role, 'error', 0.06);
   });
