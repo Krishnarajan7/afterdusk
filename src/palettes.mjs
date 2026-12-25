@@ -4,7 +4,8 @@ import { atContrast, oklch } from './color.mjs';
 // Surfaces are [lightness, chroma, hue].
 const roles = {
   afterdusk: {
-    // Blue language, gold names, rose values, lilac types, copper properties.
+    // Blue language, gold names, rose values, lilac types,
+    // copper constants, and pale blue properties to balance the warm colours.
     // Green and red are kept for added, passed, deleted and broken.
     background: [0.215, 0.016, 255],
     sidebar: [0.18, 0.016, 264],
@@ -19,13 +20,15 @@ const roles = {
     string: [8.6, 0.125, 358],
     type: [8.5, 0.125, 300],
     number: [7.5, 0.18, 345],
-    property: [7.6, 0.12, 50],
+    constant: [7.6, 0.12, 50],
+    property: [9.5, 0.07, 248],
     tag: [7, 0.11, 240],
     accent: [8.5, 0.13, 65],
     // Large or long amber shapes use these calmer versions of the accent.
     focus: [4, 0.075, 65],
-    button: [2.2, 0.05, 65],
-    buttonHover: [2.4, 0.06, 65],
+    button: [5.6, 0.1, 74],
+    buttonHover: [6.1, 0.105, 76],
+    debugBar: [2.2, 0.05, 65],
     importPath: [7.4, 0.095, 0],
     boldDeclarations: true,
   },

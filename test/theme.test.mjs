@@ -17,7 +17,7 @@ for (const [id, p] of Object.entries(palettes)) {
     between(on('comment'), 4.5, 5.5, 'comment');
     between(on('string'), 7, 9.1, 'string');
     between(on('function'), 9, 10.8, 'function');
-    for (const name of ['keyword', 'builtin', 'type', 'number', 'property', 'tag', 'error', 'warning', 'success', 'info']) {
+    for (const name of ['keyword', 'constant', 'builtin', 'type', 'number', 'property', 'tag', 'error', 'warning', 'success', 'info']) {
       between(on(name), 6, 10, name);
     }
     between(contrast(p.text, p.selection), 4.5, 12, 'text on selection');
@@ -28,8 +28,8 @@ for (const [id, p] of Object.entries(palettes)) {
     between(contrast(p.error, p.lit), 4.5, 10, 'error on selected row');
     between(contrast(p.background, p.accent), 4.5, 12, 'activity badge text');
     between(contrast(p.muted, p.raised), 4.5, 7, 'muted on popups');
-    between(contrast(p.text, p.button), 4.5, 7, 'button text');
-    between(contrast(p.text, p.buttonHover), 4.5, 7, 'button text on hover');
+    between(contrast(p.activity, p.button), 4.5, 7, 'button text');
+    between(contrast(p.activity, p.buttonHover), 4.5, 7, 'button text on hover');
     between(contrast(p.focus, p.sidebar), 3, 5, 'focus border');
     between(on('importPath'), 6, on('string') - 0.5, 'import path');
   });
@@ -63,13 +63,16 @@ for (const [id, p] of Object.entries(palettes)) {
       between(lcdRatio(p.border, p[surface]), 1.5, 3, `border on ${surface}`);
     }
     between(lcdRatio(p.lit, p.sidebar), 1.2, 2, 'selected row');
-    const roles = ['keyword', 'function', 'type', 'string', 'text', 'comment', 'property'];
+    const roles = ['keyword', 'function', 'type', 'string', 'text', 'comment', 'property', 'constant'];
     const apart = (a, b, min) => between(distance(oklabOnLcd(p[a]), oklabOnLcd(p[b])), min, 1, `${a} and ${b}`);
     roles.forEach((a, i) => roles.slice(i + 1).forEach((b) => apart(a, b, 0.06)));
     // These often sit side by side, as in `env.SECRET_KEY` and `rest.find()`.
     apart('text', 'property', 0.075);
     apart('text', 'builtin', 0.05);
-    apart('property', 'builtin', 0.058);
+    apart('property', 'builtin', 0.075);
+    apart('property', 'constant', 0.1);
+    apart('text', 'constant', 0.1);
+    apart('function', 'constant', 0.075);
     apart('function', 'builtin', 0.04);
     for (const role of [...roles, 'number']) apart(role, 'error', 0.06);
   });
