@@ -2,7 +2,7 @@
   "name": "afterdusk",
   "displayName": "AfterDusk",
   "description": "A dark theme for long days of coding.",
-  "version": "0.1.8",
+  "version": "0.2.0",
   "private": true,
   "publisher": "afterdusk-dev",
   "license": "MIT",
