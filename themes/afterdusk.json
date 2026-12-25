@@ -45,7 +45,7 @@
     "editorBracketMatch.background": "#2b3a4e",
     "editorBracketMatch.border": "#f0a556",
     "editorBracketHighlight.foreground1": "#979fab",
-    "editorBracketHighlight.foreground2": "#71c9c8",
+    "editorBracketHighlight.foreground2": "#eb9766",
     "editorBracketHighlight.foreground3": "#5cace0",
     "editorBracketHighlight.unexpectedBracket.foreground": "#fd736c",
     "editorError.foreground": "#fd736c",
@@ -236,13 +236,13 @@
     "editorStickyScroll.border": "#2e3641",
     "editorStickyScrollHover.background": "#1d2229",
     "editorBracketHighlight.foreground4": "#979fab",
-    "editorBracketHighlight.foreground5": "#71c9c8",
+    "editorBracketHighlight.foreground5": "#eb9766",
     "editorBracketHighlight.foreground6": "#5cace0",
     "editorBracketPairGuide.activeBackground1": "#979fab",
-    "editorBracketPairGuide.activeBackground2": "#71c9c8",
+    "editorBracketPairGuide.activeBackground2": "#eb9766",
     "editorBracketPairGuide.activeBackground3": "#5cace0",
     "editorBracketPairGuide.activeBackground4": "#979fab",
-    "editorBracketPairGuide.activeBackground5": "#71c9c8",
+    "editorBracketPairGuide.activeBackground5": "#eb9766",
     "editorBracketPairGuide.activeBackground6": "#5cace0",
     "editorOverviewRuler.border": "#2e3641",
     "editorOverviewRuler.addedForeground": "#57c27499",
@@ -344,7 +344,7 @@
     "debugToolBar.border": "#2e3641",
     "debugIcon.breakpointForeground": "#fd736c",
     "debugIcon.startForeground": "#57c274",
-    "debugTokenExpression.name": "#71c9c8",
+    "debugTokenExpression.name": "#eb9766",
     "debugTokenExpression.value": "#d6d2cb",
     "debugTokenExpression.string": "#fc98bb",
     "debugTokenExpression.number": "#ff7dcb",
@@ -364,8 +364,8 @@
     "symbolIcon.functionForeground": "#f4c12c",
     "symbolIcon.methodForeground": "#f4c12c",
     "symbolIcon.constructorForeground": "#f4c12c",
-    "symbolIcon.fieldForeground": "#71c9c8",
-    "symbolIcon.propertyForeground": "#71c9c8",
+    "symbolIcon.fieldForeground": "#eb9766",
+    "symbolIcon.propertyForeground": "#eb9766",
     "symbolIcon.variableForeground": "#d6d2cb",
     "symbolIcon.keywordForeground": "#5cace0",
     "symbolIcon.stringForeground": "#fc98bb",
@@ -598,7 +598,7 @@
         "variable.argument.css"
       ],
       "settings": {
-        "foreground": "#71c9c8"
+        "foreground": "#eb9766"
       }
     },
     {
@@ -754,7 +754,7 @@
     },
     "namespace": "#c5a6fc",
     "enumMember": "#ff7dcb",
-    "property": "#71c9c8",
+    "property": "#eb9766",
     "variable": "#d6d2cb",
     "parameter": "#d6d2cb",
     "selfParameter": "#5cace0",

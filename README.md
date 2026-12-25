@@ -10,7 +10,7 @@
 
 I have tried a lot of dark themes. I like One Dark Pro and the GitHub theme, but something always felt missing, so I started my own.
 
-I use it on my own projects and fix whatever bothers me. In one early version, `env` and `SECRET_KEY` in `env.SECRET_KEY` were almost the same colour, and the whole file looked flat. Now properties are aqua and easy to pick out.
+I use it on my own projects and fix whatever bothers me. In one early version, `env` and `SECRET_KEY` in `env.SECRET_KEY` were almost the same colour, and the whole file looked flat. Now properties are copper and easy to pick out.
 
 A few other things I care about:
 
@@ -44,7 +44,7 @@ To update, run `git pull` and `npm run update`, then reload the window.
 | Functions | `#f4c12c` |
 | Built-in functions | `#ceb472` |
 | Strings | `#fc98bb` |
-| Properties | `#71c9c8` |
+| Properties | `#eb9766` |
 | Types, classes | `#c5a6fc` |
 | Numbers | `#ff7dcb` |
 | Comments | `#938ca0` |
