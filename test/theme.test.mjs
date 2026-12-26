@@ -74,6 +74,11 @@ for (const [id, p] of Object.entries(palettes)) {
     apart('text', 'constant', 0.1);
     apart('function', 'constant', 0.075);
     apart('function', 'builtin', 0.04);
+    // `name = "x"` and `count = 3` have to look different at a glance.
+    apart('string', 'number', 0.12);
+    apart('number', 'success', 0.06);
+    apart('number', 'function', 0.06);
+    apart('number', 'constant', 0.1);
     for (const role of [...roles, 'number']) apart(role, 'error', 0.06);
   });
 }
