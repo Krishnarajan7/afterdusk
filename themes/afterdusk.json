@@ -768,6 +768,9 @@
     "namespace": "#c5a6fc",
     "enumMember": "#eea164",
     "property": "#9bc4ea",
+    "variable": {
+      "italic": false
+    },
     "parameter": "#d6d2cb",
     "selfParameter": "#5cace0",
     "clsParameter": "#5cace0",
