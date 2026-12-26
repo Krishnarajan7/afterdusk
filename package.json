@@ -8,30 +8,52 @@
   "license": "MIT",
   "icon": "assets/logo.png",
   "homepage": "https://github.com/Krishnarajan7/afterdusk#readme",
-  "repository": { "type": "git", "url": "https://github.com/Krishnarajan7/afterdusk.git" },
-  "bugs": { "url": "https://github.com/Krishnarajan7/afterdusk/issues" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Krishnarajan7/afterdusk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Krishnarajan7/afterdusk/issues"
+  },
   "type": "module",
   "engines": {
     "vscode": "^1.90.0"
   },
-  "keywords": ["dark theme", "dark", "dusk", "low glare", "semantic highlighting"],
-  "galleryBanner": { "color": "#151a21", "theme": "dark" },
+  "keywords": [
+    "dark theme",
+    "dark",
+    "dusk",
+    "low glare",
+    "semantic highlighting"
+  ],
+  "galleryBanner": {
+    "color": "#151a21",
+    "theme": "dark"
+  },
   "categories": [
     "Themes"
   ],
   "contributes": {
     "themes": [
-      { "id": "Afterdusk", "label": "AfterDusk", "uiTheme": "vs-dark", "path": "./themes/afterdusk.json" }
+      {
+        "id": "Afterdusk",
+        "label": "AfterDusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/afterdusk.json"
+      }
     ]
   },
   "scripts": {
     "build": "node src/build.mjs",
     "compare": "node src/compare.mjs",
     "test": "node --test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "package": "npx -y @vscode/vsce package --no-dependencies --out afterdusk.vsix",
     "update": "npm run build && npm test && npm run package && code --install-extension afterdusk.vsix --force"
   },
   "devDependencies": {
+    "prettier": "3.10.3",
     "shiki": "4.8.2"
   }
 }

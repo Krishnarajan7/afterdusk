@@ -1,4 +1,4 @@
-import { atContrast, oklch } from './color.mjs';
+import { atContrast, oklch } from "./color.mjs";
 
 // Each role is [contrast against the editor background, chroma, hue].
 // Surfaces are [lightness, chroma, hue].
@@ -37,12 +37,25 @@ const roles = {
 
 function mix(a, b, amount) {
   const part = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
-  return '#' + [1, 3, 5]
-    .map((i) => Math.round(part(a, i) * (1 - amount) + part(b, i) * amount).toString(16).padStart(2, '0'))
-    .join('');
+  return (
+    "#" +
+    [1, 3, 5]
+      .map((i) =>
+        Math.round(part(a, i) * (1 - amount) + part(b, i) * amount)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
 }
 
-function resolve({ background: [L, C, H], sidebar, activity, boldDeclarations = false, ...rest }) {
+function resolve({
+  background: [L, C, H],
+  sidebar,
+  activity,
+  boldDeclarations = false,
+  ...rest
+}) {
   const background = oklch(L, C, H);
   const side = sidebar ? oklch(...sidebar) : oklch(L - 0.025, C, H);
   const bar = activity ? oklch(...activity) : side;
@@ -71,7 +84,14 @@ function resolve({ background: [L, C, H], sidebar, activity, boldDeclarations = 
     palette[name] = atContrast(target, c, h, background);
   }
   // One pair of brackets stays quiet. Nested pairs get a clear colour each.
-  palette.brackets = ['punctuation', 'constant', 'orchid', 'keyword', 'constant', 'orchid'].map((name) => palette[name]);
+  palette.brackets = [
+    "punctuation",
+    "constant",
+    "orchid",
+    "keyword",
+    "constant",
+    "orchid",
+  ].map((name) => palette[name]);
   // Where you are is lit by the accent, like a lamp on the current row.
   palette.lit = mix(side, palette.accent, 0.17);
   palette.litHover = mix(side, palette.text, 0.07);

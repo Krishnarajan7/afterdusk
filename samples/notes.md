@@ -1,6 +1,6 @@
 # Release notes
 
-Some **bold**, some *italic*, some `inline code` and a [link](https://example.com).
+Some **bold**, some _italic_, some `inline code` and a [link](https://example.com).
 
 - First item
 - Second item

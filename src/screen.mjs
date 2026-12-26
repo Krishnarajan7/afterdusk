@@ -2,19 +2,24 @@
 // backlight and room reflections. The blind test page uses the same numbers.
 export const CHEAP_LCD = { colour: 0.7, flare: 0.03 };
 
-const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toLinear = (v) =>
+  v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
 
 export function linearOnLcd(hex, { colour, flare } = CHEAP_LCD) {
-  const rgb = [1, 3, 5].map((i) => toLinear(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const rgb = [1, 3, 5].map((i) =>
+    toLinear(parseInt(hex.slice(i, i + 2), 16) / 255),
+  );
   const grey = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
   return rgb.map((v) => (grey + (v - grey) * colour + flare) / (1 + flare));
 }
 
 export function lcdRatio(a, b) {
-  const [hi, lo] = [a, b].map((hex) => {
-    const [r, g, bl] = linearOnLcd(hex);
-    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
-  }).sort((x, y) => y - x);
+  const [hi, lo] = [a, b]
+    .map((hex) => {
+      const [r, g, bl] = linearOnLcd(hex);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+    })
+    .sort((x, y) => y - x);
   return hi / lo;
 }
 
@@ -29,6 +34,7 @@ export function linearToOklab([r, g, b]) {
   ];
 }
 
-export const oklab = (hex) => linearToOklab(linearOnLcd(hex, { colour: 1, flare: 0 }));
+export const oklab = (hex) =>
+  linearToOklab(linearOnLcd(hex, { colour: 1, flare: 0 }));
 export const oklabOnLcd = (hex) => linearToOklab(linearOnLcd(hex));
 export const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));

@@ -13,5 +13,7 @@ const open = ref(false);
 </template>
 
 <style scoped>
-article { padding: 16px; }
+article {
+  padding: 16px;
+}
 </style>

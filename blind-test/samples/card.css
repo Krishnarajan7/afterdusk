@@ -25,5 +25,7 @@
 }
 
 @media (max-width: 640px) {
-  .card { padding: 16px; }
+  .card {
+    padding: 16px;
+  }
 }
