@@ -38,10 +38,14 @@ for (const [id, p] of Object.entries(palettes)) {
     const theme = JSON.parse(await readFile(new URL(`../themes/${id}.json`, import.meta.url), 'utf8'));
     const colours = [
       ...Object.entries(theme.colors),
-      ...Object.entries(theme.semanticTokenColors).map(([k, v]) => [k, v.foreground ?? v]),
+      ...Object.entries(theme.semanticTokenColors)
+        .filter(([k]) => k !== 'variable')
+        .map(([k, v]) => [k, v.foreground ?? v]),
       ...theme.tokenColors.map((t) => [String(t.scope), t.settings.foreground]),
     ];
     for (const [key, value] of colours) assert.match(String(value), /^#[0-9a-f]{6}([0-9a-f]{2})?$/, key);
+    // Without this rule, commented-out calls keep their colour. With a colour, constants lose theirs.
+    assert.deepEqual(theme.semanticTokenColors.variable, { italic: false });
   });
 }
 

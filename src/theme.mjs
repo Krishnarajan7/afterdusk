@@ -480,6 +480,10 @@ export function createTheme(name, p) {
       namespace: p.type,
       enumMember: p.constant,
       property: p.property,
+      // No colour here, so the grammar still picks one (constants stay copper). The rule
+      // has to exist: when nothing left in a file has a semantic style, VS Code keeps the
+      // old one, and a call you just commented out stays coloured.
+      variable: { italic: false },
       parameter: p.text,
       selfParameter: p.keyword,
       clsParameter: p.keyword,
