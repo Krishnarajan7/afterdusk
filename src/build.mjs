@@ -7,6 +7,16 @@ import { createTheme } from "./theme.mjs";
 const root = new URL("../", import.meta.url);
 const read = (path) => readFile(new URL(path, root), "utf8");
 
+/** The themes people can pick. `package.json` lists the same ones. */
+export const VARIANTS = [
+  { id: "afterdusk", name: "AfterDusk", palette: "afterdusk" },
+  {
+    id: "afterdusk-light",
+    name: "AfterDusk Light",
+    palette: "afterdusk-light",
+  },
+];
+
 const RIVALS = ["github-dark-default", "one-dark-pro", "tokyo-night"];
 const SAMPLES = [
   ["InvoiceList.tsx", "tsx"],
@@ -19,10 +29,13 @@ const SAMPLES = [
 /** Every generated file, as path -> content. The tests compare this with the files on disk. */
 export async function generate() {
   const files = {};
-  const own = Object.values(palettes).map((p) => createTheme("AfterDusk", p));
-  Object.keys(palettes).forEach((id, i) => {
-    files[`themes/${id}.json`] = JSON.stringify(own[i], null, 2) + "\n";
-  });
+  for (const { id, name, palette } of VARIANTS) {
+    const theme = createTheme(name, palettes[palette]);
+    files[`themes/${id}.json`] = JSON.stringify(theme, null, 2) + "\n";
+  }
+
+  // The blind test compares dark themes only.
+  const own = [createTheme("AfterDusk", palettes.afterdusk)];
 
   const rivals = await Promise.all(
     RIVALS.map(async (id) => (await bundledThemes[id]()).default),

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { generate } from "../src/build.mjs";
+import { generate, VARIANTS } from "../src/build.mjs";
 import { contrast } from "../src/color.mjs";
 import { compare } from "../src/compare.mjs";
 import { palettes } from "../src/palettes.mjs";
@@ -13,13 +13,35 @@ const between = (value, min, max, label) =>
     `${label} is ${value.toFixed(2)}, expected ${min} to ${max}`,
   );
 
+// The lowest and highest contrast for each kind of word. Ink on paper needs less than light
+// on a dark screen, and it loses its colour when it gets much darker.
+const LIMITS = {
+  dark: {
+    text: [10, 12],
+    comment: [4.5, 5.5],
+    string: [7, 9.1],
+    function: [9, 10.8],
+    importPath: 6,
+    other: [6, 10],
+  },
+  light: {
+    text: [11, 13.5],
+    comment: [4.5, 5.5],
+    string: [4.5, 7],
+    function: [4.5, 7],
+    importPath: 4.5,
+    other: [4.5, 8],
+  },
+};
+
 for (const [id, p] of Object.entries(palettes)) {
+  const limits = LIMITS[p.mode];
   test(`${id}: contrast is readable without glare`, () => {
     const on = (name) => contrast(p[name], p.background);
-    between(on("text"), 10, 12, "text");
-    between(on("comment"), 4.5, 5.5, "comment");
-    between(on("string"), 7, 9.1, "string");
-    between(on("function"), 9, 10.8, "function");
+    between(on("text"), ...limits.text, "text");
+    between(on("comment"), ...limits.comment, "comment");
+    between(on("string"), ...limits.string, "string");
+    between(on("function"), ...limits.function, "function");
     for (const name of [
       "keyword",
       "constant",
@@ -33,7 +55,7 @@ for (const [id, p] of Object.entries(palettes)) {
       "success",
       "info",
     ]) {
-      between(on(name), 6, 10, name);
+      between(on(name), ...limits.other, name);
     }
     between(contrast(p.text, p.selection), 4.5, 12, "text on selection");
     between(contrast(p.muted, p.sidebar), 4.5, 8, "muted on sidebar");
@@ -41,17 +63,22 @@ for (const [id, p] of Object.entries(palettes)) {
     between(contrast(p.text, p.activity), 7, 14, "text on activity bar");
     between(contrast(p.text, p.lit), 7, 13, "text on selected row");
     between(contrast(p.error, p.lit), 4.5, 10, "error on selected row");
-    between(contrast(p.background, p.accent), 4.5, 12, "activity badge text");
+    between(contrast(p.onAccent, p.accent), 4.5, 12, "activity badge text");
     between(contrast(p.muted, p.raised), 4.5, 7, "muted on popups");
-    between(contrast(p.activity, p.button), 4.5, 7, "button text");
+    between(contrast(p.onButton, p.button), 4.5, 7, "button text");
     between(
-      contrast(p.activity, p.buttonHover),
+      contrast(p.onButton, p.buttonHover),
       4.5,
       7,
       "button text on hover",
     );
     between(contrast(p.focus, p.sidebar), 3, 5, "focus border");
-    between(on("importPath"), 6, on("string") - 0.5, "import path");
+    between(
+      on("importPath"),
+      limits.importPath,
+      on("string") - 0.5,
+      "import path",
+    );
   });
 
   test(`${id}: every theme colour is a valid hex value`, async () => {
@@ -89,7 +116,7 @@ test("generated files are up to date", async () => {
 
 for (const [id, p] of Object.entries(palettes)) {
   test(`${id}: survives a cheap LCD`, () => {
-    // The dark sides are close to the editor, so the border has to separate them.
+    // The sides are close to the editor, so the border has to separate them.
     for (const surface of ["background", "sidebar", "activity"]) {
       between(lcdRatio(p.border, p[surface]), 1.5, 3, `border on ${surface}`);
     }
@@ -142,13 +169,38 @@ for (const [id, p] of Object.entries(palettes)) {
   });
 }
 
-test("AfterDusk is further from known themes than most themes are from each other", async () => {
-  const { typical, result } = await compare();
-  const topQuarter = typical[Math.floor(0.75 * (typical.length - 1))];
-  for (const [id] of Object.entries(palettes)) {
-    assert.ok(
-      result[id][0].gap > topQuarter * 1.2,
-      `${id} is too close to ${result[id][0].id}`,
-    );
-  }
+// Dark themes crowd together, so ours has to clear their top quarter by a fifth. The few
+// known light themes are already far apart, so there the top quarter itself is enough.
+for (const [mode, margin] of [
+  ["dark", 1.2],
+  ["light", 1],
+]) {
+  test(`${mode}: further from known themes than most are from each other`, async () => {
+    const { typical, result } = await compare(mode);
+    const topQuarter = typical[Math.floor(0.75 * (typical.length - 1))];
+    for (const [id, [nearest]] of Object.entries(result)) {
+      assert.ok(
+        nearest.gap > topQuarter * margin,
+        `${id} is too close to ${nearest.id}`,
+      );
+    }
+  });
+}
+
+test("package.json lists every theme", async () => {
+  const { contributes } = JSON.parse(
+    await readFile(new URL("../package.json", import.meta.url), "utf8"),
+  );
+  assert.deepEqual(
+    contributes.themes.map(({ label, uiTheme, path }) => [
+      label,
+      uiTheme,
+      path,
+    ]),
+    VARIANTS.map(({ id, name, palette }) => [
+      name,
+      palettes[palette].mode === "light" ? "vs" : "vs-dark",
+      `./themes/${id}.json`,
+    ]),
+  );
 });
