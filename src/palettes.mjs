@@ -30,6 +30,7 @@ const roles = {
     buttonHover: [6.1, 0.105, 76],
     debugBar: [2.2, 0.05, 65],
     importPath: [6.6, 0.115, 2],
+    orchid: [7, 0.15, 322],
     boldDeclarations: true,
   },
 };
@@ -69,6 +70,8 @@ function resolve({ background: [L, C, H], sidebar, activity, boldDeclarations = 
   for (const [name, [target, c, h]] of Object.entries(rest)) {
     palette[name] = atContrast(target, c, h, background);
   }
+  // One pair of brackets stays quiet. Nested pairs get a clear colour each.
+  palette.brackets = ['punctuation', 'constant', 'orchid', 'keyword', 'constant', 'orchid'].map((name) => palette[name]);
   // Where you are is lit by the accent, like a lamp on the current row.
   palette.lit = mix(side, palette.accent, 0.17);
   palette.litHover = mix(side, palette.text, 0.07);

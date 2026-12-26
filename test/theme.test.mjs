@@ -79,7 +79,12 @@ for (const [id, p] of Object.entries(palettes)) {
     apart('number', 'success', 0.06);
     apart('number', 'function', 0.06);
     apart('number', 'constant', 0.1);
-    for (const role of [...roles, 'number']) apart(role, 'error', 0.06);
+    for (const role of [...roles, 'number', 'orchid']) apart(role, 'error', 0.06);
+    // A bracket has to stand out from the one around it. After six levels the colours repeat.
+    p.brackets.forEach((colour, i) => {
+      const next = p.brackets[(i + 1) % p.brackets.length];
+      between(distance(oklabOnLcd(colour), oklabOnLcd(next)), 0.09, 1, `bracket levels ${i + 1} and ${i + 2}`);
+    });
   });
 }
 
