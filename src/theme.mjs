@@ -1,5 +1,44 @@
+// The italic themes add only these rules, so their colours always match the plain ones.
+// With a font such as Victor Mono, italic letters are drawn as handwriting.
+const SLANTED = [
+  "comment",
+  "punctuation.definition.comment",
+  "keyword",
+  "keyword.operator.new",
+  "keyword.operator.expression",
+  "keyword.operator.logical.python",
+  "keyword.operator.word",
+  "storage",
+  "variable.language",
+  "variable.language.this",
+  "variable.language.self",
+  "variable.language.special.self",
+  "variable.parameter.function.language.special.self",
+  "entity.other.attribute-name",
+  "entity.name.function.decorator",
+  "markup.quote",
+];
+// These belong to the groups above, but they are symbols, units, types or selectors.
+const UPRIGHT = [
+  "keyword.operator",
+  "keyword.other.unit",
+  "keyword.other.definition.ini",
+  "storage.type.function.arrow",
+  "storage.type.string",
+  "storage.type.java",
+  "storage.type.generic.java",
+  "storage.type.object.array.java",
+  "storage.type.primitive.java",
+  "storage.modifier.import.java",
+  "storage.modifier.package.java",
+  "storage.type.groovy",
+  "entity.other.attribute-name.class.css",
+  "entity.other.attribute-name.id.css",
+  "entity.other.attribute-name.pseudo-class.css",
+];
+
 /** Turns one palette into a VS Code colour theme. */
-export function createTheme(name, p) {
+export function createTheme(name, p, { italic = false } = {}) {
   const token = (scope, foreground, fontStyle) => ({
     scope,
     settings: { foreground, ...(fontStyle === undefined ? {} : { fontStyle }) },
@@ -12,6 +51,9 @@ export function createTheme(name, p) {
 
   // Without this, VS Code copies the bold of definitions onto every use.
   const use = (foreground) => ({ foreground, bold: false });
+
+  const slanted = (foreground) =>
+    italic ? { foreground, italic: true } : foreground;
 
   return {
     $schema: "vscode://schemas/color-theme",
@@ -430,7 +472,7 @@ export function createTheme(name, p) {
     },
     tokenColors: [
       { settings: { foreground: p.text, background: p.background } },
-      token(["comment", "punctuation.definition.comment"], p.comment, "italic"),
+      token(["comment", "punctuation.definition.comment"], p.comment),
       token(["punctuation", "meta.brace", "keyword.operator"], p.punctuation),
       token(
         [
@@ -629,7 +671,7 @@ export function createTheme(name, p) {
       ),
       token(["markup.bold"], p.text, "bold"),
       token(["markup.italic"], p.text, "italic"),
-      token(["markup.quote"], p.comment, "italic"),
+      token(["markup.quote"], p.comment),
       token(["markup.underline.link", "string.other.link"], p.type),
       token(["punctuation.definition.list.begin.markdown"], p.accent),
       token(["markup.inserted", "punctuation.definition.inserted"], p.success),
@@ -639,13 +681,19 @@ export function createTheme(name, p) {
       ),
       token(["markup.changed"], p.warning),
       token(["meta.diff.header", "meta.diff.range"], p.type),
+      ...(italic
+        ? [
+            { scope: SLANTED, settings: { fontStyle: "italic" } },
+            { scope: UPRIGHT, settings: { fontStyle: "" } },
+          ]
+        : []),
     ],
     semanticTokenColors: {
       // TypeScript also reports properties that hold a function, such as `icon: OrdersIcon`,
       // as definitions. So the grammar rules above decide what is bold, as for classes.
       function: p.function,
       method: p.function,
-      decorator: p.function,
+      decorator: slanted(p.function),
       // TypeScript also reports `{ module: AppModule }` as a class definition, so the
       // grammar rule above decides what is bold here.
       class: p.type,
@@ -662,8 +710,8 @@ export function createTheme(name, p) {
       // old one, and a call you just commented out stays coloured.
       variable: { italic: false },
       parameter: p.text,
-      selfParameter: p.keyword,
-      clsParameter: p.keyword,
+      selfParameter: slanted(p.keyword),
+      clsParameter: slanted(p.keyword),
       // Names you define stand out; names that come with the language step back.
       // These two grammars do not mark definitions, so their language servers do.
       "function.declaration:dart": declaration(p.function),

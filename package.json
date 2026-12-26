@@ -2,7 +2,7 @@
   "name": "afterdusk",
   "displayName": "AfterDusk",
   "description": "Dark and off-white themes for long days of coding.",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "publisher": "afterdusk-dev",
   "license": "MIT",
@@ -21,8 +21,12 @@
   },
   "keywords": [
     "dark theme",
+    "light theme",
     "dark",
-    "dusk",
+    "light",
+    "italic",
+    "cursive",
+    "off-white",
     "low glare",
     "semantic highlighting"
   ],
@@ -42,10 +46,22 @@
         "path": "./themes/afterdusk.json"
       },
       {
+        "id": "AfterDusk Italic",
+        "label": "AfterDusk Italic",
+        "uiTheme": "vs-dark",
+        "path": "./themes/afterdusk-italic.json"
+      },
+      {
         "id": "AfterDusk Light",
         "label": "AfterDusk Light",
         "uiTheme": "vs",
         "path": "./themes/afterdusk-light.json"
+      },
+      {
+        "id": "AfterDusk Light Italic",
+        "label": "AfterDusk Light Italic",
+        "uiTheme": "vs",
+        "path": "./themes/afterdusk-light-italic.json"
       }
     ]
   },

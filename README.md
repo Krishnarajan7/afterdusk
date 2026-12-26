@@ -4,9 +4,11 @@
 
 <h1 align="center">AfterDusk</h1>
 
-<p align="center">A dark VS Code theme for long days of coding.</p>
+<p align="center">VS Code themes for long days of coding: dark or off-white, with or without italics.</p>
 
 ![A React file in AfterDusk](assets/react.png)
+
+![The same file in AfterDusk Light](assets/react-light.png)
 
 I have tried a lot of dark themes. I like One Dark Pro and the GitHub theme, but something always felt missing, so I started my own.
 
@@ -15,9 +17,29 @@ I use it on my own projects and fix whatever bothers me. In one early version, `
 A few other things I care about:
 
 - You can read the comments.
-- The side panels stay dark and quiet, so the code is the brightest part of the screen.
+- The side panels stay quiet, so the code is the brightest part of the screen.
 - Functions you wrote are bright gold. Built-in ones like `.map()` are softer.
 - Plain green and red are saved for things like diffs, tests and errors.
+
+## Pick one
+
+| Theme                  | Background | Comments and keywords |
+| ---------------------- | ---------- | --------------------- |
+| AfterDusk              | dark       | upright               |
+| AfterDusk Italic       | dark       | italic                |
+| AfterDusk Light        | off-white  | upright               |
+| AfterDusk Light Italic | off-white  | italic                |
+
+The handwriting look comes from your font, not from the theme. Most fonts only slant the letters. If you want real cursive, try a font like [Victor Mono](https://rubjo.github.io/victor-mono/) and set it in `editor.fontFamily`.
+
+<details>
+<summary>Italic screenshots</summary>
+
+![A React file in AfterDusk Italic](assets/react-italic.png)
+
+![The same file in AfterDusk Light Italic](assets/react-light-italic.png)
+
+</details>
 
 ## Install
 
@@ -30,25 +52,25 @@ npm install
 npm run update
 ```
 
-Then run **Preferences: Color Theme** from the Command Palette and pick **AfterDusk**.
+Then run **Preferences: Color Theme** from the Command Palette and type **AfterDusk** to see all four.
 
 To update, run `git pull` and `npm run update`, then reload the window.
 
 ## Colours
 
-|                    | Hex       |
-| ------------------ | --------- |
-| Background         | `#151a21` |
-| Text               | `#d6d2cb` |
-| Keywords, tags     | `#5cace0` |
-| Functions          | `#f4c12c` |
-| Built-in functions | `#ceb472` |
-| Strings            | `#ff7ca5` |
-| Properties         | `#9bc4ea` |
-| Constants          | `#eea164` |
-| Types, classes     | `#c5a6fc` |
-| Numbers            | `#afcf2c` |
-| Comments           | `#938ca0` |
+|                    | Dark      | Light     |
+| ------------------ | --------- | --------- |
+| Background         | `#151a21` | `#faf9f6` |
+| Text               | `#d6d2cb` | `#2d2f38` |
+| Keywords, tags     | `#5cace0` | `#0968b9` |
+| Functions          | `#f4c12c` | `#956902` |
+| Built-in functions | `#ceb472` | `#7a6034` |
+| Strings            | `#ff7ca5` | `#cb0c71` |
+| Properties         | `#9bc4ea` | `#25528e` |
+| Constants          | `#eea164` | `#963201` |
+| Types, classes     | `#c5a6fc` | `#773fc7` |
+| Numbers            | `#afcf2c` | `#4d6602` |
+| Comments           | `#938ca0` | `#726b7e` |
 
 <details>
 <summary>Python and Dart screenshots</summary>

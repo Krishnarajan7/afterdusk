@@ -411,8 +411,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#938ca0",
-        "fontStyle": "italic"
+        "foreground": "#938ca0"
       }
     },
     {
@@ -688,8 +687,7 @@
         "markup.quote"
       ],
       "settings": {
-        "foreground": "#938ca0",
-        "fontStyle": "italic"
+        "foreground": "#938ca0"
       }
     },
     {
