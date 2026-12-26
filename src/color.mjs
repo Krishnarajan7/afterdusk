@@ -49,14 +49,16 @@ export function oklch(L, C, H) {
   );
 }
 
-/** The colour of this hue and chroma that has the wanted contrast on a dark background. */
+/** The colour of this hue and chroma that has the wanted contrast on the background. */
 export function atContrast(target, C, H, background) {
-  let lo = 0;
-  let hi = 1;
+  // On dark, more contrast means lighter. On light, it means darker.
+  const onDark = luminance(background) < 0.18;
+  let weak = onDark ? 0 : 1;
+  let strong = onDark ? 1 : 0;
   for (let i = 0; i < 30; i++) {
-    const mid = (lo + hi) / 2;
-    if (contrast(oklch(mid, C, H), background) < target) lo = mid;
-    else hi = mid;
+    const mid = (weak + strong) / 2;
+    if (contrast(oklch(mid, C, H), background) < target) weak = mid;
+    else strong = mid;
   }
-  return oklch(hi, C, H);
+  return oklch(strong, C, H);
 }

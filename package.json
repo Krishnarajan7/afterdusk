@@ -1,8 +1,8 @@
 {
   "name": "afterdusk",
   "displayName": "AfterDusk",
-  "description": "A dark theme for long days of coding.",
-  "version": "0.2.3",
+  "description": "Dark and off-white themes for long days of coding.",
+  "version": "0.3.0",
   "private": true,
   "publisher": "afterdusk-dev",
   "license": "MIT",
@@ -40,6 +40,12 @@
         "label": "AfterDusk",
         "uiTheme": "vs-dark",
         "path": "./themes/afterdusk.json"
+      },
+      {
+        "id": "AfterDusk Light",
+        "label": "AfterDusk Light",
+        "uiTheme": "vs",
+        "path": "./themes/afterdusk-light.json"
       }
     ]
   },
