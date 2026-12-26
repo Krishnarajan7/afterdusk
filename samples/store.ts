@@ -20,7 +20,9 @@ export class OrderStore {
   }
 
   late(): Order[] {
-    return [...this.orders.values()].filter((o) => o.status === "late" && o.total > 99.5);
+    return [...this.orders.values()].filter(
+      (o) => o.status === "late" && o.total > 99.5,
+    );
   }
 }
 

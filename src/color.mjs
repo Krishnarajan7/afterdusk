@@ -1,9 +1,13 @@
 // OKLCH helpers. Colours are picked by hue, chroma and the contrast they must reach.
-const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-const toGamma = (v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055);
+const toLinear = (v) =>
+  v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+const toGamma = (v) =>
+  v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055;
 
 export function luminance(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => toLinear(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const [r, g, b] = [1, 3, 5].map((i) =>
+    toLinear(parseInt(hex.slice(i, i + 2), 16) / 255),
+  );
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
@@ -33,9 +37,16 @@ export function oklch(L, C, H) {
     C = Math.max(0, C - 0.002);
     rgb = oklchToLinearRgb(L, C, H);
   }
-  return '#' + rgb
-    .map((v) => Math.round(toGamma(Math.min(1, Math.max(0, v))) * 255).toString(16).padStart(2, '0'))
-    .join('');
+  return (
+    "#" +
+    rgb
+      .map((v) =>
+        Math.round(toGamma(Math.min(1, Math.max(0, v))) * 255)
+          .toString(16)
+          .padStart(2, "0"),
+      )
+      .join("")
+  );
 }
 
 /** The colour of this hue and chroma that has the wanted contrast on a dark background. */

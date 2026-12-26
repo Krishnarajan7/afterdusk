@@ -15,17 +15,18 @@ You need Node.js 22 or newer.
 ```sh
 npm install
 npm run build
+npm run format
 npm test
 ```
 
 Press **F5** in VS Code to try your change in a second window.
 
-| File | What it holds |
-|---|---|
-| `src/palettes.mjs` | The colours |
-| `src/theme.mjs` | Which part of the code or VS Code gets which colour |
-| `samples/` | Example files in many languages |
-| `test/theme.test.mjs` | The checks |
+| File                  | What it holds                                       |
+| --------------------- | --------------------------------------------------- |
+| `src/palettes.mjs`    | The colours                                         |
+| `src/theme.mjs`       | Which part of the code or VS Code gets which colour |
+| `samples/`            | Example files in many languages                     |
+| `test/theme.test.mjs` | The checks                                          |
 
 Never edit `themes/` or `blind-test/index.html` by hand. `npm run build` creates them.
 

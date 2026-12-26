@@ -36,19 +36,19 @@ To update, run `git pull` and `npm run update`, then reload the window.
 
 ## Colours
 
-| | Hex |
-|---|---|
-| Background | `#151a21` |
-| Text | `#d6d2cb` |
-| Keywords, tags | `#5cace0` |
-| Functions | `#f4c12c` |
+|                    | Hex       |
+| ------------------ | --------- |
+| Background         | `#151a21` |
+| Text               | `#d6d2cb` |
+| Keywords, tags     | `#5cace0` |
+| Functions          | `#f4c12c` |
 | Built-in functions | `#ceb472` |
-| Strings | `#ff7ca5` |
-| Properties | `#9bc4ea` |
-| Constants | `#eea164` |
-| Types, classes | `#c5a6fc` |
-| Numbers | `#afcf2c` |
-| Comments | `#938ca0` |
+| Strings            | `#ff7ca5` |
+| Properties         | `#9bc4ea` |
+| Constants          | `#eea164` |
+| Types, classes     | `#c5a6fc` |
+| Numbers            | `#afcf2c` |
+| Comments           | `#938ca0` |
 
 <details>
 <summary>Python and Dart screenshots</summary>
