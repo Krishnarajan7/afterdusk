@@ -4,7 +4,7 @@ import { atContrast, oklch } from './color.mjs';
 // Surfaces are [lightness, chroma, hue].
 const roles = {
   afterdusk: {
-    // Blue language, gold names, rose values, lilac types,
+    // Blue language, gold names, watermelon strings, lime numbers, lilac types,
     // copper constants, and pale blue properties to balance the warm colours.
     // Green and red are kept for added, passed, deleted and broken.
     background: [0.215, 0.016, 255],
@@ -17,10 +17,10 @@ const roles = {
     function: [10.4, 0.16, 88],
     // Functions that come with the language: still gold, but softer than yours.
     builtin: [8.6, 0.09, 88],
-    string: [8.6, 0.125, 358],
+    string: [7.2, 0.17, 2],
     type: [8.5, 0.125, 300],
-    number: [7.5, 0.18, 345],
-    constant: [7.6, 0.12, 50],
+    number: [9.8, 0.18, 121],
+    constant: [8.2, 0.12, 58],
     property: [9.5, 0.07, 248],
     tag: [7, 0.11, 240],
     accent: [8.5, 0.13, 65],
@@ -29,7 +29,7 @@ const roles = {
     button: [5.6, 0.1, 74],
     buttonHover: [6.1, 0.105, 76],
     debugBar: [2.2, 0.05, 65],
-    importPath: [7.4, 0.095, 0],
+    importPath: [6.6, 0.115, 2],
     boldDeclarations: true,
   },
 };
@@ -56,7 +56,7 @@ function resolve({ background: [L, C, H], sidebar, activity, boldDeclarations = 
     border: oklch(L + 0.115, C + 0.006, H),
     selection: oklch(L + 0.13, C + 0.025, H),
     muted: atContrast(5, 0.02, H, raised),
-    error: atContrast(6.5, 0.17, 25, background),
+    error: atContrast(6, 0.2, 28, background),
     warning: atContrast(8.5, 0.14, 95, background),
     success: atContrast(7.8, 0.15, 150, background),
     info: atContrast(7.5, 0.1, 245, background),

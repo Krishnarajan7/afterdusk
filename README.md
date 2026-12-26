@@ -17,7 +17,7 @@ A few other things I care about:
 - You can read the comments.
 - The side panels stay dark and quiet, so the code is the brightest part of the screen.
 - Functions you wrote are bright gold. Built-in ones like `.map()` are softer.
-- Green and red are saved for things like diffs, tests and errors.
+- Plain green and red are saved for things like diffs, tests and errors.
 
 ## Install
 
@@ -43,11 +43,11 @@ To update, run `git pull` and `npm run update`, then reload the window.
 | Keywords, tags | `#5cace0` |
 | Functions | `#f4c12c` |
 | Built-in functions | `#ceb472` |
-| Strings | `#fc98bb` |
-| Properties | `#9bc4ea #eb9766 #b88a48` |
-| Constants | `` |
+| Strings | `#ff7ca5` |
+| Properties | `#9bc4ea` |
+| Constants | `#eea164` |
 | Types, classes | `#c5a6fc` |
-| Numbers | `#ff7dcb` |
+| Numbers | `#afcf2c` |
 | Comments | `#938ca0` |
 
 <details>
