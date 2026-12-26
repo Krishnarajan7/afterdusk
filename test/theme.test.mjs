@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { createHighlighter } from "shiki";
 import { generate, VARIANTS } from "../src/build.mjs";
 import { contrast } from "../src/color.mjs";
 import { compare } from "../src/compare.mjs";
@@ -80,17 +81,24 @@ for (const [id, p] of Object.entries(palettes)) {
       "import path",
     );
   });
+}
 
+const readTheme = async (id) =>
+  JSON.parse(
+    await readFile(new URL(`../themes/${id}.json`, import.meta.url), "utf8"),
+  );
+
+for (const { id } of VARIANTS) {
   test(`${id}: every theme colour is a valid hex value`, async () => {
-    const theme = JSON.parse(
-      await readFile(new URL(`../themes/${id}.json`, import.meta.url), "utf8"),
-    );
+    const theme = await readTheme(id);
     const colours = [
       ...Object.entries(theme.colors),
       ...Object.entries(theme.semanticTokenColors)
         .filter(([k]) => k !== "variable")
         .map(([k, v]) => [k, v.foreground ?? v]),
-      ...theme.tokenColors.map((t) => [String(t.scope), t.settings.foreground]),
+      ...theme.tokenColors
+        .filter((t) => t.settings.foreground !== undefined)
+        .map((t) => [String(t.scope), t.settings.foreground]),
     ];
     for (const [key, value] of colours)
       assert.match(String(value), /^#[0-9a-f]{6}([0-9a-f]{2})?$/, key);
@@ -203,4 +211,79 @@ test("package.json lists every theme", async () => {
       `./themes/${id}.json`,
     ]),
   );
+});
+
+for (const { id, name } of VARIANTS.filter((v) => v.italic)) {
+  test(`${id}: slants words, never symbols, and keeps every colour`, async () => {
+    const plain = await readTheme(id.replace("-italic", ""));
+    const italic = await readTheme(id);
+    assert.deepEqual(italic.colors, plain.colors);
+
+    const code = [
+      ["// note\nconst go = async () => { return this.x + 1; };", "tsx"],
+      [".card { width: 20px; }", "css"],
+      ["class A { String b; }", "java"],
+      ["if not ready: pass", "python"],
+    ];
+    const highlighter = await createHighlighter({
+      themes: [plain, italic],
+      langs: code.map(([, lang]) => lang),
+    });
+    const words = (theme) =>
+      code.flatMap(([text, lang]) =>
+        highlighter
+          .codeToTokens(text, { lang, theme, includeExplanation: true })
+          .tokens.flat()
+          .flatMap(({ color, fontStyle, explanation }) =>
+            explanation.map(({ content }) => ({
+              word: content.trim(),
+              color,
+              slanted: (fontStyle & 1) === 1,
+            })),
+          ),
+      );
+    const before = words(plain.name);
+    const after = words(name);
+    highlighter.dispose();
+
+    const colours = (list) => list.map(({ word, color }) => [word, color]);
+    assert.deepEqual(colours(after), colours(before));
+    assert.ok(before.every(({ slanted }) => !slanted));
+    const slant = (word) => after.find((token) => token.word === word)?.slanted;
+    for (const word of ["note", "const", "return", "this", "if", "not"])
+      assert.equal(slant(word), true, `${word} should be slanted`);
+    for (const word of ["go", "=>", "=", "+", "1", "px", "card", "String"])
+      assert.equal(slant(word), false, `${word} should be upright`);
+  });
+}
+
+test("the README shows the real colours", async () => {
+  const readme = await readFile(
+    new URL("../README.md", import.meta.url),
+    "utf8",
+  );
+  const { afterdusk: dark, "afterdusk-light": light } = palettes;
+  for (const [label, role] of [
+    ["Background", "background"],
+    ["Text", "text"],
+    ["Keywords, tags", "keyword"],
+    ["Functions", "function"],
+    ["Built-in functions", "builtin"],
+    ["Strings", "string"],
+    ["Properties", "property"],
+    ["Constants", "constant"],
+    ["Types, classes", "type"],
+    ["Numbers", "number"],
+    ["Comments", "comment"],
+  ]) {
+    const cells = readme
+      .split("\n")
+      .map((line) => line.split("|").map((cell) => cell.trim()));
+    const row = cells.find((cell) => cell[1] === label);
+    assert.deepEqual(
+      row?.slice(2, 4),
+      [`\`${dark[role]}\``, `\`${light[role]}\``],
+      label,
+    );
+  }
 });

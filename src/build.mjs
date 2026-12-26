@@ -11,9 +11,21 @@ const read = (path) => readFile(new URL(path, root), "utf8");
 export const VARIANTS = [
   { id: "afterdusk", name: "AfterDusk", palette: "afterdusk" },
   {
+    id: "afterdusk-italic",
+    name: "AfterDusk Italic",
+    palette: "afterdusk",
+    italic: true,
+  },
+  {
     id: "afterdusk-light",
     name: "AfterDusk Light",
     palette: "afterdusk-light",
+  },
+  {
+    id: "afterdusk-light-italic",
+    name: "AfterDusk Light Italic",
+    palette: "afterdusk-light",
+    italic: true,
   },
 ];
 
@@ -29,8 +41,8 @@ const SAMPLES = [
 /** Every generated file, as path -> content. The tests compare this with the files on disk. */
 export async function generate() {
   const files = {};
-  for (const { id, name, palette } of VARIANTS) {
-    const theme = createTheme(name, palettes[palette]);
+  for (const { id, name, palette, italic } of VARIANTS) {
+    const theme = createTheme(name, palettes[palette], { italic });
     files[`themes/${id}.json`] = JSON.stringify(theme, null, 2) + "\n";
   }
 
